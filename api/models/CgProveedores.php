@@ -1,0 +1,84 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+namespace api\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "cgProveedores".
+ *
+ * @property int $idCgProveedor Numero unico de la tabla
+ * @property string $nombreCgProveedor Nombre de la empresa que hace el envio de correspondencia
+ * @property int $estadoCgProveedor Estado del proveedor  10 activo 0 Inactivo
+ * @property string $creacionCgProveedor Creación del proveedor
+ *
+ * @property CgProveedoresRegional[] $cgProveedoresRegionals
+ * @property CgProveedoresServicios[] $cgProveedoresServicios
+ */
+class CgProveedores extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'cgProveedores';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['estadoCgProveedor'], 'integer'],
+            [['creacionCgProveedor'], 'safe'],
+            [['nombreCgProveedor'], 'string', 'max' => 80],
+            [['nombreCgProveedor'], 'unique'],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'idCgProveedor' => 'Id proveedor',
+            'nombreCgProveedor' => 'Nombre de la empresa que hace el envío de correspondencia',
+            'estadoCgProveedor' => 'Estado proveedor',
+            'creacionCgProveedor' => 'Fecha creación del proveedor',
+        ];
+    }
+
+    /**
+     * Gets query for [[CgProveedoresRegionals]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCgProveedoresRegionals()
+    {
+        return $this->hasMany(CgProveedoresRegional::class, ['idCgProveedor' => 'idCgProveedor']);
+    }
+
+    /**
+     * Gets query for [[CgProveedoresServicios]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCgProveedoresServicios()
+    {
+        return $this->hasMany(CgProveedoresServicios::class, ['idCgProveedor' => 'idCgProveedor']);
+    }
+}

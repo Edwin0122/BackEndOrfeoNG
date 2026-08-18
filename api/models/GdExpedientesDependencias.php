@@ -1,0 +1,87 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+namespace api\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "gdExpedientesDependencias".
+ *
+ * @property int $idGdExpedientesDependencias
+ * @property int $idGdExpediente
+ * @property int $idGdTrdDependencia
+ * @property int $estadoGdExpedientesDependencias
+ * @property string $creacionGdExpedientesDependencias
+ *
+ * @property GdExpedientes $idGdExpediente0
+ * @property GdTrdDependencias $idGdTrdDependencia0
+ */
+class GdExpedientesDependencias extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'gdExpedientesDependencias';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['idGdExpediente', 'idGdTrdDependencia'], 'required'],
+            [['idGdExpediente', 'idGdTrdDependencia', 'estadoGdExpedientesDependencias'], 'integer'],
+            [['creacionGdExpedientesDependencias'], 'safe'],
+            [['idGdExpediente'], 'exist', 'skipOnError' => true, 'targetClass' => GdExpedientes::class, 'targetAttribute' => ['idGdExpediente' => 'idGdExpediente']],
+            [['idGdTrdDependencia'], 'exist', 'skipOnError' => true, 'targetClass' => GdTrdDependencias::class, 'targetAttribute' => ['idGdTrdDependencia' => 'idGdTrdDependencia']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'idGdExpedientesDependencias' => 'Id Gd Expedientes Dependencias',
+            'idGdExpediente' => 'Id Gd Expediente',
+            'idGdTrdDependencia' => 'Id Gd Trd Dependencia',
+            'estadoGdExpedientesDependencias' => 'Estado Gd Expedientes Dependencias',
+            'creacionGdExpedientesDependencias' => 'Creacion Gd Expedientes Dependencias',
+        ];
+    }
+
+    /**
+     * Gets query for [[IdGdExpediente0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdGdExpediente0()
+    {
+        return $this->hasOne(GdExpedientes::class, ['idGdExpediente' => 'idGdExpediente']);
+    }
+
+    /**
+     * Gets query for [[IdGdTrdDependencia0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdGdTrdDependencia0()
+    {
+        return $this->hasOne(GdTrdDependencias::class, ['idGdTrdDependencia' => 'idGdTrdDependencia']);
+    }
+}

@@ -1,0 +1,5 @@
+-- insertar la operacion
+INSERT INTO `rolesOperaciones` (`idRolOperacion`, `nombreRolOperacion`, `aliasRolOperacion`, `moduloRolOperacion`, `estadoRolOperacion`, `creacionRolOperacion`, `idRolModuloOperacion`) VALUES (NULL, 'version1%radicacion%transacciones%carga-anexos-masivo', 'Carga de anexos masivo', 'Radicación estándar', '10', current_timestamp(), '5');
+
+-- insertar la transaccion para radicados
+INSERT INTO `cgTransaccionesRadicados` (`idCgTransaccionRadicado`, `rutaAccionCgTransaccionRadicado`, `descripcionCgTransaccionRadicado`, `titleCgTransaccionRadicado`, `iconCgTransaccionRadicado`, `actionCgTransaccionRadicado`, `estadoCgTransaccionRadicado`, `creacionCgTransaccionRadicado`, `mostrarBotonCgTransaccionRadicado`) VALUES (NULL, 'version1%radicacion%transacciones%carga-anexo-masivo', 'Cargar anexos multiples', 'Cargar anexos multiples', 'upload', 'cargaMasivaAnexos', '10', current_timestamp(), '10');

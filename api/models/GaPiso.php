@@ -1,0 +1,86 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+namespace api\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "gaPiso".
+ *
+ * @property int $idGaPiso Id del piso
+ * @property int $numeroGaPiso Número del piso
+ * @property int $idGaEdificio Id del edificio
+ * @property int $estadoGaPiso Estado del piso
+ * @property string $creacionGaPiso Fecha creación
+ *
+ * @property GaBodega[] $gaBodegas
+ * @property GaEdificio $idGaEdificio0
+ */
+class GaPiso extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'gaPiso';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['numeroGaPiso', 'idGaEdificio'], 'required'],
+            [['numeroGaPiso', 'idGaEdificio', 'estadoGaPiso'], 'integer'],
+            [['creacionGaPiso'], 'safe'],
+            [['idGaEdificio'], 'exist', 'skipOnError' => true, 'targetClass' => GaEdificio::class, 'targetAttribute' => ['idGaEdificio' => 'idGaEdificio']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'idGaPiso' => 'Id del piso',
+            'numeroGaPiso' => 'Número del piso',
+            'idGaEdificio' => 'Id del edificio',
+            'estadoGaPiso' => 'Estado del piso',
+            'creacionGaPiso' => 'Fecha creación',
+        ];
+    }
+
+    /**
+     * Gets query for [[GaBodegas]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGaBodegas()
+    {
+        return $this->hasMany(GaBodega::class, ['idGaPiso' => 'idGaPiso']);
+    }
+
+    /**
+     * Gets query for [[IdGaEdificio0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdGaEdificio0()
+    {
+        return $this->hasOne(GaEdificio::class, ['idGaEdificio' => 'idGaEdificio']);
+    }
+}

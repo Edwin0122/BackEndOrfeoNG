@@ -1,0 +1,106 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+namespace api\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "gaHistoricoPrestamoExpediente".
+ *
+ * @property int $idGaHistoricoPrestamoExpediente
+ * @property int $idGaPrestamoExpediente
+ * @property int $idUser
+ * @property int $idGdTrdDependencia
+ * @property string $fechaGaHistoricoPrestamoExpediente
+ * @property string $observacionGaHistoricoPrestamoExpediente
+ * @property int $estadoGaHistoricoPrestamoExpediente
+ * @property string $creacionGaHistoricoPrestamoExpediente
+ *
+ * @property GaPrestamosExpedientes $idGaPrestamoExpediente0
+ * @property User $idUser0
+ * @property GdTrdDependencias $idGdTrdDependencia0
+ */
+class GaHistoricoPrestamoExpediente extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'gaHistoricoPrestamoExpediente';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['idGaPrestamoExpediente', 'idUser', 'idGdTrdDependencia', 'fechaGaHistoricoPrestamoExpediente', 'observacionGaHistoricoPrestamoExpediente', 'estadoGaHistoricoPrestamoExpediente', 'creacionGaHistoricoPrestamoExpediente'], 'required'],
+            [['idGaPrestamoExpediente', 'idUser', 'idGdTrdDependencia', 'estadoGaHistoricoPrestamoExpediente'], 'integer'],
+            [['fechaGaHistoricoPrestamoExpediente', 'creacionGaHistoricoPrestamoExpediente'], 'safe'],
+            [['observacionGaHistoricoPrestamoExpediente'], 'string', 'max' => 500],
+            [['idGaPrestamoExpediente'], 'exist', 'skipOnError' => true, 'targetClass' => GaPrestamosExpedientes::class, 'targetAttribute' => ['idGaPrestamoExpediente' => 'idGaPrestamoExpediente']],
+            [['idUser'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['idUser' => 'id']],
+            [['idGdTrdDependencia'], 'exist', 'skipOnError' => true, 'targetClass' => GdTrdDependencias::class, 'targetAttribute' => ['idGdTrdDependencia' => 'idGdTrdDependencia']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'idGaHistoricoPrestamoExpediente' => 'Id Ga Historico Prestamo Expediente',
+            'idGaPrestamoExpediente' => 'Id Ga Prestamo Expediente',
+            'idUser' => 'Id User',
+            'idGdTrdDependencia' => 'Id Gd Trd Dependencia',
+            'fechaGaHistoricoPrestamoExpediente' => 'Fecha Ga Historico Prestamo Expediente',
+            'observacionGaHistoricoPrestamoExpediente' => 'Observacion Ga Historico Prestamo Expediente',
+            'estadoGaHistoricoPrestamoExpediente' => 'Estado Ga Historico Prestamo Expediente',
+            'creacionGaHistoricoPrestamoExpediente' => 'Creacion Ga Historico Prestamo Expediente',
+        ];
+    }
+
+    /**
+     * Gets query for [[IdGaPrestamoExpediente0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdGaPrestamoExpediente0()
+    {
+        return $this->hasOne(GaPrestamosExpedientes::class, ['idGaPrestamoExpediente' => 'idGaPrestamoExpediente']);
+    }
+
+    /**
+     * Gets query for [[IdUser0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdUser0()
+    {
+        return $this->hasOne(User::class, ['id' => 'idUser']);
+    }
+
+    /**
+     * Gets query for [[IdGdTrdDependencia0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdGdTrdDependencia0()
+    {
+        return $this->hasOne(GdTrdDependencias::class, ['idGdTrdDependencia' => 'idGdTrdDependencia']);
+    }
+}

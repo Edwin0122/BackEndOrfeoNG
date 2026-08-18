@@ -1,0 +1,63 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+return [
+    'name' => 'OrfeoNg',
+    'components' => [
+        
+        # Conexión principal a BD del sistema (por defecto MYSQL)
+        'db' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=127.0.0.1;dbname=orfeoNG_db',
+            'username' => 'usuario',
+            'password' => 'clave',
+            'charset' => 'utf8',
+        ],
+
+        /**
+         * Ejemplos de conexión con los distintos motores de base de datos
+         */
+
+        # MYSQL
+        /*'db' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=127.0.0.1;dbname=orfeoNG_db',
+            'username' => 'usuario',
+            'password' => 'clave',
+            'charset' => 'utf8',
+        ],*/
+
+        # ORACLE
+        /*'db'=>[   
+            'class' => 'yii\db\Connection',
+            'dsn'=> 'oci:dbname=//127.0.0.1:1521/xe;charset=UTF8',
+            'username' => 'usuario',
+            'password' => 'clave',
+            'attributes' => [PDO::ATTR_STRINGIFY_FETCHES => true],
+            'on afterOpen' => function ($event) {
+                $event->sender->createCommand("ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD HH24:MI:SS'")->execute();
+                $event->sender->createCommand("ALTER SESSION SET NLS_COMP = LINGUISTIC")->execute();
+                $event->sender->createCommand("ALTER SESSION SET NLS_SORT = 'BINARY_CI'")->execute(); 
+            }
+        ],*/
+
+        # POSTGRES
+        /*'db' => [ 
+            'class' => 'yii\db\Connection', 
+            'dsn' => 'pgsql:host=127.0.0.1;port=5432;dbname=orfeo_ng', 
+            'username' => 'postgres', 
+            'password' => 'postgres', 
+            'charset' => 'utf8' 
+        ],*/
+    ],
+];

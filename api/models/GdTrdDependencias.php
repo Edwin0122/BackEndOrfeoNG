@@ -1,0 +1,140 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+namespace api\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "gdTrdDependencias".
+ *
+ * @property int $idGdTrdDependencia Identificador de la tabla
+ * @property string $nombreGdTrdDependencia Nombre de la dependencia o area funcional según organigrama del cliente - Oficina productora
+ * @property string $codigoGdTrdDependencia Código de la dependencia o centro de costos acorde al organigrama del cliente - Oficiona productora 
+ * @property string $codigoGdTrdDepePadre Código de la dependencia o área funcional, dependencia principal - Unidad administrativa
+ * @property int $estadoGdTrdDependencia Estado de la dependencia o área funcional
+ * @property string $creacionGdTrdDependencia Fecha de creación de la dependencia
+ * @property int $idCgRegional Idenntificador de la tabla regional, relación entre la tabla
+ * @property string $observacionGdTrdDependencia Observación que se indica cuando se aprueba una Versión de la TRD
+ * @property int $consecExpedienteGdTrdDependencia Consecutivo para el expediente
+ *
+ * @property GdTrd[] $gdTrds
+ * @property CgRegionales $cgRegional
+ * @property RadiLogRadicados[] $radiLogRadicados
+ * @property User[] $users
+ * @property GaPrestamos[] $gaPrestamos 
+ */
+class GdTrdDependencias extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'gdTrdDependencias';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['nombreGdTrdDependencia', 'codigoGdTrdDependencia', 'idCgRegional'], 'required'],
+            [['estadoGdTrdDependencia', 'idCgRegional', 'codigoGdTrdDepePadre', 'consecExpedienteGdTrdDependencia'], 'integer'],
+            [['creacionGdTrdDependencia'], 'safe'],
+            [['nombreGdTrdDependencia'], 'string', 'max' => 255],
+            [['codigoGdTrdDependencia'], 'string', 'max' => 10],
+            [['observacionGdTrdDependencia'], 'string', 'max' => 500],
+            [['idCgRegional'], 'exist', 'skipOnError' => true, 'targetClass' => CgRegionales::class, 'targetAttribute' => ['idCgRegional' => 'idCgRegional']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'idGdTrdDependencia' => 'Id Trd dependencia',
+            'nombreGdTrdDependencia' => 'Nombre dependencia',
+            'codigoGdTrdDependencia' => 'Código dependencia',
+            'codigoGdTrdDepePadre' => 'Id unidad administrativa',
+            'estadoGdTrdDependencia' => 'Estado dependencia',
+            'creacionGdTrdDependencia' => 'Creación dependencia',
+            'idCgRegional' => 'Id regional',
+            'observacionGdTrdDependencia' => 'Observación dependencia',
+            'consecExpedienteGdTrdDependencia' => 'Consecutivo para el expediente',
+        ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGdTrds()
+    {
+        return $this->hasMany(GdTrd::class, ['idGdTrdDependencia' => 'idGdTrdDependencia']);
+    }
+
+    /**
+    * NO BORRAR SE UTILIZA EN CONTROLADORES
+    */
+    public function toUpperCaseCodigo(){
+        $this->codigoGdTrdDependencia = strtoupper($this->codigoGdTrdDependencia);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCgRegional()
+    {
+        return $this->hasOne(CgRegionales::class, ['idCgRegional' => 'idCgRegional']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRadiLogRadicados()
+    {
+        return $this->hasMany(RadiLogRadicados::class, ['idDependencia' => 'idGdTrdDependencia']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUsers()
+    {
+        return $this->hasMany(User::class, ['idGdTrdDependencia' => 'idGdTrdDependencia']);
+    }
+
+    /**
+    * Gets query for [[GaPrestamos]]. 
+    * 
+    * @return \yii\db\ActiveQuery 
+    */ 
+    public function getGaPrestamos() 
+    { 
+        return $this->hasMany(GaPrestamos::class, ['idGdTrdDependencia' => 'idGdTrdDependencia']); 
+    }
+    
+     /**
+    * Gets query for [[GdTrdDependencia]]. 
+    * 
+    * @return \yii\db\ActiveQuery 
+    */
+
+    public function getGdTrdDependenciaPadre()
+    {
+        return $this->hasOne(GdTrdDependencias::class, ['idGdTrdDependencia' => 'codigoGdTrdDepePadre']);
+    }
+}

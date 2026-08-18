@@ -1,0 +1,82 @@
+<?php
+/**
+ * Que es este módulo o Archivo
+ *
+ * Descripcion Larga
+ *
+ * @category     Gestion Documental
+ * @package      Orfeo Cisc Sas 
+ * @subpackage   XXXX 
+ * @author       CISC SAS (https://ciscsas.com/)
+ * @since        Archivo disponible desde la version 1.0.0
+ */
+
+namespace api\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "cgProveedoresRegional".
+ *
+ * @property int $idCgProveedorRegional Numero unico de la tabla
+ * @property int $idCgRegional Id de la Regional
+ * @property int $idCgProveedor Id del Proveedor
+ *
+ * @property CgProveedores $idCgProveedor0
+ * @property CgRegionales $idCgRegional0
+ */
+class CgProveedoresRegional extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'cgProveedoresRegional';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['idCgRegional', 'idCgProveedor'], 'required'],
+            [['idCgRegional', 'idCgProveedor'], 'integer'],
+            [['idCgProveedor'], 'exist', 'skipOnError' => true, 'targetClass' => CgProveedores::class, 'targetAttribute' => ['idCgProveedor' => 'idCgProveedor']],
+            [['idCgRegional'], 'exist', 'skipOnError' => true, 'targetClass' => CgRegionales::class, 'targetAttribute' => ['idCgRegional' => 'idCgRegional']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'idCgProveedorRegional' => 'Id relación proveedor-regional',
+            'idCgRegional' => 'Id de la regional',
+            'idCgProveedor' => 'Id proveedor',
+        ];
+    }
+
+    /**
+     * Gets query for [[IdCgProveedor0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdCgProveedor0()
+    {
+        return $this->hasOne(CgProveedores::class, ['idCgProveedor' => 'idCgProveedor']);
+    }
+
+    /**
+     * Gets query for [[IdCgRegional0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIdCgRegional0()
+    {
+        return $this->hasOne(CgRegionales::class, ['idCgRegional' => 'idCgRegional']);
+    }
+}
